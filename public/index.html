@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>Guardatexto 3.4.7 · TXT, JSON e imagens</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="orb orb-one"></div><div class="orb orb-two"></div>
+<div class="shell">
+<header class="topbar"><div class="brand"><div class="brand-sign">✳</div><div><b>guarda<span>texto.</span></b><small>ONE-CLICK TRANSLATION</small></div></div><div class="header-right"><span class="online"><i></i> Sem Ollama · sem cadastro</span><span class="version">v3.4.7 TXT + JSON + IMAGENS</span></div></header>
+<section class="intro"><div class="eyebrow">SIMPLES POR FORA · PROTEGIDO POR DENTRO</div><h1>Seus arquivos em português.<br><em>TXT, JSON e imagens.</em></h1><p>Traduza textos e imagens. No JSON, a estrutura é preservada; nas imagens, o OCR identifica o texto, a restauração recompõe o fundo e a tradução é redesenhada na mesma área.</p></section>
+<main class="layout">
+<div class="left">
+<section class="panel upload" aria-labelledby="file-title">
+ <div class="heading"><div class="heading-num">01</div><div><h2 id="file-title">Arquivos TXT ou JSON</h2><p>Selecione ou arraste até 20 arquivos de uma vez · máximo 12 MB por arquivo.</p></div><span class="tiny-status" id="fileStatus">Aguardando arquivo</span></div>
+ <div class="drop" id="dropzone" tabindex="0"><div class="file-symbol">⇧</div><b>Arraste até 20 arquivos <span>.txt ou .json</span> aqui</b><small>Ou clique para selecionar</small><input hidden id="fileInput" type="file" accept=".txt,.text,.json,text/plain,application/json" multiple></div>
+ <div class="selected hidden" id="selectedFile" tabindex="0" title="Clique para trocar o arquivo"><div class="selected-icon">TXT</div><div class="selected-info"><b id="filename">—</b><small id="fileMeta">—</small></div><span class="selected-change">Trocar arquivo ↗</span></div>
+ <div class="metrics"><div><b id="countMarkers">—</b><small>SEPARADORES</small></div><div><b id="countLines">—</b><small>LINHAS</small></div><div><b id="countCommands">—</b><small>CÓDIGOS</small></div></div>
+ <div class="source-language-choice"><label class="field" for="sourceLanguage">Idioma de origem a traduzir</label><select id="sourceLanguage"><option value="auto">Qualquer idioma — traduzir todos os idiomas reconhecidos</option><option value="en" selected>Somente inglês — ignorar japonês, chinês e outros idiomas</option><option value="ja">Somente japonês</option><option value="zh">Somente chinês</option><option value="ko">Somente coreano</option><option value="ru">Somente russo</option><option value="es">Somente espanhol</option><option value="fr">Somente francês</option><option value="de">Somente alemão</option></select><p>Linhas de outros idiomas não serão enviadas ao tradutor e permanecerão idênticas ao original.</p></div>
+ <fieldset class="accent-choice" id="accentChoice">
+   <legend>Acentos na tradução</legend>
+   <div class="accent-options">
+     <label class="accent-option"><input type="radio" name="accentMode" value="keep" checked><span><strong>Com acentos</strong><small>Você está aqui</small></span></label>
+     <label class="accent-option"><input type="radio" name="accentMode" value="remove"><span><strong>Sem acentos</strong><small>Voce esta aqui</small></span></label>
+   </div>
+   <p>Escolha antes de traduzir. O idioma original e os códigos do jogo são preservados.</p>
+ </fieldset>
+ <details class="details protection-settings"><summary>Mais proteções · itens que nunca devem ser traduzidos</summary><div>
+  <label class="field" for="customProtected">Variáveis, nomes e termos personalizados</label>
+  <textarea id="customProtected" rows="3" placeholder="Um item por linha, por exemplo:
+MY_VARIABLE
+PluginName
+$item_id"></textarea>
+  <p>Esses itens serão protegidos como texto literal, sem alterar maiúsculas, símbolos ou posição.</p>
+ </div></details>
+ <div id="multiFileSummary" class="multi-file-summary hidden" aria-live="polite"></div>
+ <button class="primary primary-one" id="translateButton" type="button"><span id="translateButtonLabel">Selecionar até 20 arquivos e traduzir</span><span>↗</span></button>
+ <div class="one-status"><div class="status-led" id="motorLed"></div><div><b id="localStatus">Tudo pronto para começar</b><p id="localMessage">Lotes maiores · até 4 em paralelo · chamadas espaçadas para respeitar limites gratuitos.</p></div></div>
+ <p class="privacy">Tradução gratuita pela internet: o texto enviado aos serviços externos pode estar sujeito a limites. Nenhuma tradução é salva em disco e cada execução começa do zero.</p>
+</section>
+<section class="panel image-workspace" aria-labelledby="image-title">
+ <div class="heading"><div class="heading-num">IMG</div><div><h2 id="image-title">Traduzir imagens</h2><p>Imagens reconhecidas pelo navegador · OCR e reconstrução processados no computador.</p></div><span class="tiny-status">NOVO</span></div>
+ <div class="image-drop" id="imageDropzone" tabindex="0" role="button" aria-label="Selecionar ou arrastar imagem">
+  <div class="image-glyph">▧</div><strong>Arraste qualquer imagem compatível aqui ou clique para selecionar</strong><small>Inglês, japonês e chinês · PNG, JPEG, WebP, GIF, BMP, AVIF e outros formatos decodificáveis · até 40 MB / 30 MP</small>
+  <input hidden id="imageFileInput" type="file" accept="image/*">
+ </div>
+ <div class="image-toolbar"><label for="imageLanguage">Idioma do texto original</label><select id="imageLanguage"><option value="auto">Automático — inglês, japonês vertical e chinês simplificado</option><option value="en">Inglês</option><option value="ja">Japonês horizontal</option><option value="ja-vertical">Japonês vertical</option><option value="zh">Chinês simplificado</option><option value="zh-traditional">Chinês tradicional</option></select></div>
+ <div class="image-status" id="imageStatus" data-kind="info" role="status">Selecione uma imagem para começar.</div>
+ <progress id="imageProgress" class="image-progress" max="100" value="0"></progress>
+ <div class="image-preview-grid hidden" id="imagePreviewPanel">
+  <div class="image-preview-card"><b>IMAGEM ORIGINAL</b><img id="imageOriginalPreview" alt="Pré-visualização da imagem original"><div class="image-file-info"><strong id="imageFileName"></strong><br><span id="imageFileInfo"></span></div></div>
+  <div class="image-preview-card hidden" id="imageResultPanel"><b>IMAGEM TRADUZIDA</b><img id="imageTranslatedPreview" alt="Pré-visualização da imagem traduzida"><div class="image-file-info" id="imageDimensionsOut">—</div></div>
+ </div>
+ <div class="image-file-info" id="imageDimensions"></div>
+ <div class="image-action-row"><button class="primary" id="imageTranslateButton" type="button" disabled>Traduzir imagem</button><button id="imageDownloadButton" type="button" class="primary hidden" disabled>Baixar imagem traduzida</button></div>
+ <p class="image-footnote">O OCR e a reconstrução são executados localmente no navegador. Na primeira utilização, Tesseract.js e os modelos de idioma são baixados gratuitamente. A tradução dos textos usa os serviços online do Guardatexto e ainda pode sofrer cotas. A imagem não é enviada ao servidor de OCR. O programa aceita formatos que o navegador consiga decodificar; quando não houver codificador compatível, a saída é PNG. GIF/APNG animados são tratados como imagem estática (um quadro). Para evitar travamentos, há limite de 40 MB e 30 megapixels. A resolução em pixels é mantida; EXIF e animação não são preservados.</p>
+</section>
+<section class="panel result" id="resultPanel" aria-live="polite">
+ <div class="heading"><div class="heading-num">02</div><div><h2>Progresso em tempo real</h2><p id="progressSummary">Escolha um arquivo para começar.</p></div><b class="percent" id="progressPercent">0%</b></div>
+ <div class="progress-caption"><span id="progressPhase">Aguardando arquivo</span><span class="saving-dot">● Execução atual, sem histórico</span></div><div class="bar"><div id="progressBar"></div></div>
+ <div class="insights">
+  <div class="insight"><small>PARTES TOTAIS</small><strong id="statTotal">0</strong><span>Trechos identificados</span></div>
+  <div class="insight"><small>TRADUZIDAS</small><strong id="statSaved">0</strong><span>Nesta execução</span></div>
+  <div class="insight"><small>VELOCIDADE</small><strong id="statRate">—</strong><span>Trechos por minuto</span></div>
+  <div class="insight"><small>FALTA</small><strong id="statEta">—</strong><span>Previsão aproximada</span></div>
+  <div class="insight"><small>DECORRIDO</small><strong id="statElapsed">—</strong><span>Tempo ativo</span></div>
+  <div class="insight"><small>LOTES</small><strong id="statBatch">—</strong><span>Lotes concluídos</span></div>
+ </div>
+ <div class="result-row"><span id="progressDetail">Nenhum trecho processado.</span><span id="providerUsed">—</span></div>
+ <div id="alertBox" class="alert hidden"></div><div id="validation" class="validation hidden"></div>
+</section>
+</div>
+<aside class="right">
+ <section class="panel monitor" aria-labelledby="monitor-title">
+  <div class="monitor-top"><div><div class="eyebrow green">● AO VIVO</div><h2 id="monitor-title">Tradução acontecendo</h2><p>Mostra a fala assim que ela é enviada e a tradução quando chega, sem esperar o lote inteiro.</p></div><div class="live-pill" id="livePill"><span></span> AGUARDANDO</div></div>
+  <div class="now-card" id="nowCard" aria-live="polite">
+    <div class="now-head"><span class="now-dot">●</span><strong id="nowTitle">Próxima fala</strong><span id="nowState">Aguardando arquivo</span></div>
+    <div class="now-grid">
+      <div><small>ORIGINAL</small><p id="nowOriginal">A fala que estiver sendo processada aparecerá aqui.</p></div>
+      <div><small>TRADUÇÃO PARA PORTUGUÊS</small><p id="nowTranslated">Aguardando…</p></div>
+    </div>
+  </div>
+  <div class="monitor-stats"><div><b id="monitorCount">0</b><small>TRADUZIDOS</small></div><div><b id="monitorRemaining">0</b><small>RESTANTES</small></div><div><b id="monitorWarnings">0</b><small>AVISOS</small></div></div>
+  <div class="monitor-columns"><span>ORIGINAL</span><span>PORTUGUÊS · PT-BR</span></div>
+  <div class="feed" id="feed"><div class="empty"><div class="empty-art">✦</div><b>Aguardando seu arquivo</b><p>Os textos aparecerão assim que o processamento começar.</p></div></div>
+  <div class="feed-footer"><span>Mostrando até 100 falas recentes · enquanto traduz, as pendentes ficam visíveis</span></div>
+ </section>
+ <section class="tip">🛡️ <b>Integridade primeiro:</b> preserva <code>---------0</code>, <code>\c[14]</code>, <code>\N[1]</code> e a ordem das linhas. Os tradutores gratuitos podem apresentar limites; nesse caso, o programa não exporta um arquivo incompleto.</section>
+</aside>
+</main>
+<footer><b>✳ guardatexto.</b><span>A qualidade da tradução automática ainda deve ser conferida antes de substituir arquivos do jogo.</span></footer>
+</div>
+<script src="/turbo.js" defer></script><script src="/accents.js" defer></script><script src="/engine.js" defer></script><script src="/json-support.js" defer></script><script src="/encoding-browser.js" defer></script><script src="/app.js" defer></script><script src="/image-translation.js" defer></script>
+</body></html>
