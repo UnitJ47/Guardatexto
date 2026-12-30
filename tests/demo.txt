@@ -1,0 +1,6 @@
+--- 1
+S_INN|61|225
+\C[6]Welcome back, \N[1]!\C[0]
+--- 2
+D_TEXT Welcome back!
+Take the last boat before dawn.
