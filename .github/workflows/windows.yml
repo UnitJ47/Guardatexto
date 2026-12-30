@@ -1,0 +1,54 @@
+name: Guardatexto para Windows
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Testar diálogos e arquivos
+        run: |
+          node tests/txt-structure.test.cjs tests/demo.txt
+          node tests/json-support.test.cjs
+          node tests/image-support.test.cjs
+      - name: Testar o serviço local
+        run: |
+          go version
+          go vet ./...
+          go test -v ./...
+      - name: Compilar para Windows x64
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: '0'
+        run: |
+          go build -trimpath -ldflags="-s -w" -o Guardatexto.exe .
+          file Guardatexto.exe | grep 'PE32+.*x86-64'
+          sha256sum Guardatexto.exe > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publicar a versão 3.4.7
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > "$RUNNER_TEMP/notas.md" <<'NOTAS'
+          **Windows x64** · Baixe **Guardatexto.exe** em *Assets* e abra o arquivo. A interface abre no navegador. Mantenha o programa aberto durante a tradução.
+
+          - Tradução de até 20 arquivos TXT ou JSON por operação.
+          - Proteção de comandos do RPG Maker, variáveis e nomes personalizados.
+          - Reconhecimento de texto em imagens e opção de manter ou remover acentos.
+
+          Faça uma cópia do projeto antes de começar. Trechos de texto são enviados a serviços de tradução online. Revise o resultado no jogo.
+
+          O arquivo SHA256SUMS.txt contém a soma de verificação do executável compilado a partir deste código.
+          NOTAS
+          gh release create v3.4.7 --target "$GITHUB_SHA" --title "Guardatexto 3.4.7 · Windows x64" --notes-file "$RUNNER_TEMP/notas.md" Guardatexto.exe SHA256SUMS.txt
