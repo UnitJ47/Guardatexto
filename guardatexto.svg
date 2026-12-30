@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="212" viewBox="0 0 1120 212" role="img" aria-labelledby="title">
+<title id="title">Guardatexto · Tradutor de RPG Maker para Windows</title>
+<defs>
+  <linearGradient id="night" x2="1" y2=".34"><stop stop-color="#11122f"/><stop offset=".6" stop-color="#221c4c"/><stop offset="1" stop-color="#503477"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff6e1"/><stop offset="1" stop-color="#f5bf8a"/></linearGradient>
+  <radialGradient id="aura"><stop stop-color="#ab69ff" stop-opacity=".56"/><stop offset="1" stop-color="#583186" stop-opacity="0"/></radialGradient>
+  <path id="star" d="M0-9 2-2 9 0 2 2 0 9 -2 2 -9 0 -2-2Z"/>
+  <clipPath id="frame"><rect width="1120" height="212" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+  <path fill="url(#night)" d="M0 0h1120v212H0z"/>
+  <circle cx="920" cy="110" r="202" fill="url(#aura)"/>
+  <g stroke="#b895fe" opacity=".26" fill="none">
+    <circle cx="922" cy="105" r="151"/><circle cx="922" cy="105" r="134"/>
+    <path d="m922-29 134 134-134 134-134-134Z"/>
+  </g>
+  <g fill="#f8d29c">
+    <use href="#star" x="728" y="60"/><use href="#star" x="797" y="160"/><use href="#star" x="1007" y="52"/><use href="#star" x="1072" y="141"/>
+    <circle cx="845" cy="36" r="2"/><circle cx="1052" cy="85" r="2"/><circle cx="763" cy="132" r="1.5"/><circle cx="689" cy="153" r="2"/><circle cx="1083" cy="31" r="1.5"/>
+  </g>
+  <g transform="translate(922 102)">
+    <path d="M-92 -7Q-56-13 0 17Q55-13 92-7V65Q49 61 0 81Q-49 61-92 65Z" stroke="#181737" stroke-width="8" stroke-linejoin="round" fill="#996be1"/>
+    <path d="M-83-22Q-38-22 0 10Q38-22 83-22V48Q41 47 0 72Q-41 47-83 48Z" fill="url(#paper)" stroke="#462451" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M0 10V71" stroke="#c17c66" stroke-width="4"/>
+    <path d="M-66-3Q-37 1-15 18M-66 12Q-37 16-15 33M-66 27Q-37 31-26 41M66-3Q37 1 15 18M66 12Q37 16 15 33M66 27Q37 31 26 41" stroke="#b27664" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M-57 50V80L-48 74L-38 86V56Z" fill="#fe7c83"/>
+    <path d="M0-82 26-47 0-4-26-47Z" fill="#ffb680" stroke="#34204e" stroke-width="5"/>
+    <path d="M0-79V-38L-24-47Z" fill="#fff1bb"/><path d="M0-38 24-47 0-8Z" fill="#eb7f87"/>
+    <path d="M0-79 9-46 0-8-9-46Z" fill="#fffbd4"/>
+  </g>
+  <g font-family="Verdana,DejaVu Sans,sans-serif">
+    <text x="51" y="55" fill="#ffd59b" font-size="18" font-weight="bold" letter-spacing="4">RPG MAKER  ·  PT-BR</text>
+    <text x="44" y="130" font-size="78" letter-spacing="-3" font-weight="bold" fill="#fff4dc">Guarda<tspan fill="#dcb6ff">texto</tspan></text>
+    <text x="51" y="176" font-size="23" fill="#e6e0ff">TXT, JSON e imagens  ·  Windows x64</text>
+  </g>
+</g>
+</svg>
